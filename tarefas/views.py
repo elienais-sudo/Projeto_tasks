@@ -97,12 +97,10 @@ def cadastro_usuario(request):
         email = request.POST.get('email', '').strip()
         senha = request.POST.get('senha', '').strip()
 
-        if not nome or not matricula or not senha:
-            messages.error(request, 'Preencha todos os campos obrigatórios (Nome, Matrícula e Senha).')
-            return redirect('cadastro')
-
         if len(senha) < 6:
             messages.error(request, 'A senha deve ter pelo menos 6 caracteres.')
+        if not nome or not matricula or not email or not senha:
+            messages.error(request, 'Preencha todos os campos obrigatórios (Nome, Matrícula e Senha).')
             return redirect('cadastro')
 
         if User.objects.filter(username=matricula).exists():
@@ -130,7 +128,12 @@ def login_usuario(request):
             login(request, user)
             return redirect('lista_eventos')
         else:
+<<<<<<< HEAD
             messages.error(request, 'Matrícula ou senha inválidos.')
+=======
+            messages.error(request, 'Matrícula ou senha inválidos. Verifique seus dados e tente novamente!')
+            return redirect('login')
+>>>>>>> 1766bd4 (atualizar layout e informação de erros)
     return render(request, 'login.html')
 
 def logout_usuario(request):
