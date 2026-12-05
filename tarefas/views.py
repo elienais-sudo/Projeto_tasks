@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Evento, Cadeira
 from .forms import EventoForm
+from django.contrib.auth.hashers import check_password
 
 # --- CRUD DE EVENTOS ---
 
@@ -96,6 +97,12 @@ def cadastro_usuario(request):
         matricula = request.POST.get('matricula', '').strip()
         email = request.POST.get('email', '').strip()
         senha = request.POST.get('senha', '').strip()
+        
+        # Verifica se algum usuário já cadastrado utiliza essa mesma senha
+        for usuario_existente in User.objects.all():
+            if check_password(senha, usuario_existente.password):
+                messages.error(request, 'Esta senha já está em uso por outra conta. Por favor, escolha uma senha diferente.')
+                return render(request, 'cadastro.html')
 
         if len(senha) < 6:
             messages.error(request, 'A senha deve ter pelo menos 6 caracteres.')
@@ -128,12 +135,12 @@ def login_usuario(request):
             login(request, user)
             return redirect('lista_eventos')
         else:
-<<<<<<< HEAD
+
             messages.error(request, 'Matrícula ou senha inválidos.')
-=======
+
             messages.error(request, 'Matrícula ou senha inválidos. Verifique seus dados e tente novamente!')
             return redirect('login')
->>>>>>> 1766bd4 (atualizar layout e informação de erros)
+
     return render(request, 'login.html')
 
 def logout_usuario(request):

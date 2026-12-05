@@ -172,3 +172,6 @@ O modelo específico da JetBrains é mantido em um arquivo JetBrains.gitignore s
 #.idea/
 
 # Fim de https://www.toptal.com/developers/gitignore/api/django
+venv/
+__pycache__/
+*.pyc
